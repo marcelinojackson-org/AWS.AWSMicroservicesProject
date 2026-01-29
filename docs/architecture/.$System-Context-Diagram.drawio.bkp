@@ -1,0 +1,293 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-01-29T18:46:00.000Z" agent="Beacon Hill Project" version="22.1.0" type="device">
+  <diagram id="beacon-hill-system-context" name="System Context">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1000" math="0" shadow="0" background="#FAFAFA">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- ==================== TITLE ==================== -->
+        <mxCell id="title" value="Beacon Hill Immigration Platform" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=28;fontStyle=1;fontColor=#1E3A5F;fontFamily=Arial;" vertex="1" parent="1">
+          <mxGeometry x="400" y="30" width="600" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="subtitle" value="System Context Diagram (C4 Level 1)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=16;fontColor=#64748B;fontFamily=Arial;" vertex="1" parent="1">
+          <mxGeometry x="500" y="75" width="400" height="30" as="geometry"/>
+        </mxCell>
+
+        <!-- ==================== LEGEND ==================== -->
+        <mxCell id="legend-box" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#E2E8F0;strokeWidth=2;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="1180" y="120" width="180" height="140" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend-title" value="LEGEND" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=14;fontStyle=1;fontColor=#1E3A5F;fontFamily=Arial;" vertex="1" parent="1">
+          <mxGeometry x="1180" y="125" width="180" height="25" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="legend-actor-icon" value="" style="shape=ellipse;whiteSpace=wrap;html=1;fillColor=#22C55E;strokeColor=#16A34A;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1200" y="160" width="24" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend-actor-text" value="User / Actor" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=13;fontColor=#374151;fontFamily=Arial;" vertex="1" parent="1">
+          <mxGeometry x="1235" y="157" width="110" height="28" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="legend-system-icon" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#3B82F6;strokeColor=#2563EB;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1200" y="195" width="24" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend-system-text" value="Beacon Hill System" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=13;fontColor=#374151;fontFamily=Arial;" vertex="1" parent="1">
+          <mxGeometry x="1235" y="192" width="130" height="28" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="legend-external-icon" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#94A3B8;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1200" y="230" width="24" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend-external-text" value="External System" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=13;fontColor=#374151;fontFamily=Arial;" vertex="1" parent="1">
+          <mxGeometry x="1235" y="227" width="110" height="28" as="geometry"/>
+        </mxCell>
+
+        <!-- ==================== ACTORS (Left Side - Green) ==================== -->
+
+        <!-- Immigration Officer -->
+        <mxCell id="actor-officer-circle" value="" style="ellipse;whiteSpace=wrap;html=1;fillColor=#22C55E;strokeColor=#16A34A;strokeWidth=3;" vertex="1" parent="1">
+          <mxGeometry x="100" y="220" width="80" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="actor-officer-icon" value="👤" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=36;" vertex="1" parent="1">
+          <mxGeometry x="110" y="230" width="60" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="actor-officer-name" value="Immigration Officer" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=top;fontSize=15;fontStyle=1;fontColor=#1E3A5F;fontFamily=Arial;" vertex="1" parent="1">
+          <mxGeometry x="50" y="310" width="180" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="actor-officer-type" value="[Person]" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=top;fontSize=12;fontColor=#64748B;fontFamily=Arial;" vertex="1" parent="1">
+          <mxGeometry x="80" y="332" width="120" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="actor-officer-desc" value="Reviews and processes&#xa;immigration cases" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=top;fontSize=11;fontColor=#64748B;fontFamily=Arial;" vertex="1" parent="1">
+          <mxGeometry x="60" y="350" width="160" height="40" as="geometry"/>
+        </mxCell>
+
+        <!-- Applicant -->
+        <mxCell id="actor-applicant-circle" value="" style="ellipse;whiteSpace=wrap;html=1;fillColor=#22C55E;strokeColor=#16A34A;strokeWidth=3;" vertex="1" parent="1">
+          <mxGeometry x="100" y="450" width="80" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="actor-applicant-icon" value="👤" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=36;" vertex="1" parent="1">
+          <mxGeometry x="110" y="460" width="60" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="actor-applicant-name" value="Applicant" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=top;fontSize=15;fontStyle=1;fontColor=#1E3A5F;fontFamily=Arial;" vertex="1" parent="1">
+          <mxGeometry x="70" y="540" width="140" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="actor-applicant-type" value="[Person]" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=top;fontSize=12;fontColor=#64748B;fontFamily=Arial;" vertex="1" parent="1">
+          <mxGeometry x="80" y="562" width="120" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="actor-applicant-desc" value="Submits visa applications&#xa;and documents" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=top;fontSize=11;fontColor=#64748B;fontFamily=Arial;" vertex="1" parent="1">
+          <mxGeometry x="60" y="580" width="160" height="40" as="geometry"/>
+        </mxCell>
+
+        <!-- Tax Consultant -->
+        <mxCell id="actor-tax-circle" value="" style="ellipse;whiteSpace=wrap;html=1;fillColor=#22C55E;strokeColor=#16A34A;strokeWidth=3;" vertex="1" parent="1">
+          <mxGeometry x="100" y="680" width="80" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="actor-tax-icon" value="👤" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=36;" vertex="1" parent="1">
+          <mxGeometry x="110" y="690" width="60" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="actor-tax-name" value="Tax Consultant" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=top;fontSize=15;fontStyle=1;fontColor=#1E3A5F;fontFamily=Arial;" vertex="1" parent="1">
+          <mxGeometry x="60" y="770" width="160" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="actor-tax-type" value="[Person]" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=top;fontSize=12;fontColor=#64748B;fontFamily=Arial;" vertex="1" parent="1">
+          <mxGeometry x="80" y="792" width="120" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="actor-tax-desc" value="Reviews tax compliance&#xa;and calculations" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=top;fontSize=11;fontColor=#64748B;fontFamily=Arial;" vertex="1" parent="1">
+          <mxGeometry x="60" y="810" width="160" height="40" as="geometry"/>
+        </mxCell>
+
+        <!-- ==================== MAIN SYSTEM (Center - Blue) ==================== -->
+        <mxCell id="system-main" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#3B82F6;strokeColor=#1D4ED8;strokeWidth=4;arcSize=8;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="420" y="320" width="360" height="360" as="geometry"/>
+        </mxCell>
+        <mxCell id="system-main-title" value="Beacon Hill Platform" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=22;fontStyle=1;fontColor=#FFFFFF;fontFamily=Arial;" vertex="1" parent="1">
+          <mxGeometry x="450" y="350" width="300" height="35" as="geometry"/>
+        </mxCell>
+        <mxCell id="system-main-type" value="[Software System]" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=14;fontColor=#BFDBFE;fontFamily=Arial;" vertex="1" parent="1">
+          <mxGeometry x="480" y="380" width="240" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="system-main-desc" value="Enterprise Immigration Case&#xa;Management Platform&#xa;&#xa;• Case lifecycle management&#xa;• AI-powered document processing&#xa;• Compliance &amp; tax calculations&#xa;• GenAI immigration assistant&#xa;• Real-time notifications" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=top;fontSize=14;fontColor=#DBEAFE;fontFamily=Arial;spacing=4;" vertex="1" parent="1">
+          <mxGeometry x="450" y="420" width="300" height="180" as="geometry"/>
+        </mxCell>
+
+        <!-- AWS Badge -->
+        <mxCell id="aws-badge" value="☁️ Built on AWS" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FF9900;strokeColor=#CC7A00;strokeWidth=2;fontColor=#FFFFFF;fontStyle=1;fontSize=13;fontFamily=Arial;" vertex="1" parent="1">
+          <mxGeometry x="530" y="620" width="140" height="35" as="geometry"/>
+        </mxCell>
+
+        <!-- ==================== EXTERNAL SYSTEMS (Right Side - Light Gray) ==================== -->
+
+        <!-- USCIS -->
+        <mxCell id="ext-uscis" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#64748B;strokeWidth=2;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="940" y="170" width="180" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="ext-uscis-title" value="USCIS" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=16;fontStyle=1;fontColor=#1E3A5F;fontFamily=Arial;" vertex="1" parent="1">
+          <mxGeometry x="940" y="185" width="180" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="ext-uscis-type" value="[External System]" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=11;fontColor=#64748B;fontFamily=Arial;" vertex="1" parent="1">
+          <mxGeometry x="940" y="208" width="180" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="ext-uscis-desc" value="Immigration status&#xa;verification service" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=12;fontColor=#475569;fontFamily=Arial;" vertex="1" parent="1">
+          <mxGeometry x="940" y="235" width="180" height="45" as="geometry"/>
+        </mxCell>
+
+        <!-- IRS -->
+        <mxCell id="ext-irs" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#64748B;strokeWidth=2;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="940" y="340" width="180" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="ext-irs-title" value="IRS" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=16;fontStyle=1;fontColor=#1E3A5F;fontFamily=Arial;" vertex="1" parent="1">
+          <mxGeometry x="940" y="355" width="180" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="ext-irs-type" value="[External System]" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=11;fontColor=#64748B;fontFamily=Arial;" vertex="1" parent="1">
+          <mxGeometry x="940" y="378" width="180" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="ext-irs-desc" value="Tax data validation&#xa;and verification" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=12;fontColor=#475569;fontFamily=Arial;" vertex="1" parent="1">
+          <mxGeometry x="940" y="405" width="180" height="45" as="geometry"/>
+        </mxCell>
+
+        <!-- Document Verification -->
+        <mxCell id="ext-docverify" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#64748B;strokeWidth=2;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="940" y="510" width="180" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="ext-docverify-title" value="Document Verify" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=16;fontStyle=1;fontColor=#1E3A5F;fontFamily=Arial;" vertex="1" parent="1">
+          <mxGeometry x="940" y="525" width="180" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="ext-docverify-type" value="[External System]" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=11;fontColor=#64748B;fontFamily=Arial;" vertex="1" parent="1">
+          <mxGeometry x="940" y="548" width="180" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="ext-docverify-desc" value="Identity and document&#xa;verification service" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=12;fontColor=#475569;fontFamily=Arial;" vertex="1" parent="1">
+          <mxGeometry x="940" y="575" width="180" height="45" as="geometry"/>
+        </mxCell>
+
+        <!-- Email Service -->
+        <mxCell id="ext-email" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#64748B;strokeWidth=2;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="940" y="680" width="180" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="ext-email-title" value="Email Service" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=16;fontStyle=1;fontColor=#1E3A5F;fontFamily=Arial;" vertex="1" parent="1">
+          <mxGeometry x="940" y="695" width="180" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="ext-email-type" value="[AWS SES]" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=11;fontColor=#64748B;fontFamily=Arial;" vertex="1" parent="1">
+          <mxGeometry x="940" y="718" width="180" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="ext-email-desc" value="Sends email notifications&#xa;to users" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=12;fontColor=#475569;fontFamily=Arial;" vertex="1" parent="1">
+          <mxGeometry x="940" y="745" width="180" height="45" as="geometry"/>
+        </mxCell>
+
+        <!-- ==================== ARROWS - ACTORS TO SYSTEM ==================== -->
+
+        <!-- Officer to System - Horizontal straight line -->
+        <mxCell id="arrow-officer" style="endArrow=blockThin;endFill=1;html=1;rounded=0;strokeColor=#16A34A;strokeWidth=3;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.2;entryDx=0;entryDy=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="180" y="260" as="sourcePoint"/>
+            <mxPoint x="420" y="392" as="targetPoint"/>
+            <Array as="points">
+              <mxPoint x="300" y="260"/>
+              <mxPoint x="300" y="392"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arrow-officer-label" value="Manages cases,&#xa;reviews documents" style="text;html=1;align=center;verticalAlign=middle;fontSize=12;fontColor=#16A34A;fontStyle=0;fontFamily=Arial;labelBackgroundColor=#FAFAFA;" vertex="1" parent="1">
+          <mxGeometry x="200" y="300" width="130" height="40" as="geometry"/>
+        </mxCell>
+
+        <!-- Applicant to System - Horizontal straight line -->
+        <mxCell id="arrow-applicant" style="endArrow=blockThin;endFill=1;html=1;rounded=0;strokeColor=#16A34A;strokeWidth=3;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="180" y="490" as="sourcePoint"/>
+            <mxPoint x="420" y="500" as="targetPoint"/>
+            <Array as="points">
+              <mxPoint x="300" y="490"/>
+              <mxPoint x="300" y="500"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arrow-applicant-label" value="Submits applications,&#xa;uploads documents" style="text;html=1;align=center;verticalAlign=middle;fontSize=12;fontColor=#16A34A;fontStyle=0;fontFamily=Arial;labelBackgroundColor=#FAFAFA;" vertex="1" parent="1">
+          <mxGeometry x="200" y="440" width="130" height="40" as="geometry"/>
+        </mxCell>
+
+        <!-- Tax Consultant to System - Horizontal straight line -->
+        <mxCell id="arrow-tax" style="endArrow=blockThin;endFill=1;html=1;rounded=0;strokeColor=#16A34A;strokeWidth=3;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.8;entryDx=0;entryDy=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="180" y="720" as="sourcePoint"/>
+            <mxPoint x="420" y="608" as="targetPoint"/>
+            <Array as="points">
+              <mxPoint x="300" y="720"/>
+              <mxPoint x="300" y="608"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arrow-tax-label" value="Reviews tax&#xa;compliance" style="text;html=1;align=center;verticalAlign=middle;fontSize=12;fontColor=#16A34A;fontStyle=0;fontFamily=Arial;labelBackgroundColor=#FAFAFA;" vertex="1" parent="1">
+          <mxGeometry x="200" y="650" width="100" height="40" as="geometry"/>
+        </mxCell>
+
+        <!-- ==================== ARROWS - SYSTEM TO EXTERNAL ==================== -->
+
+        <!-- System to USCIS -->
+        <mxCell id="arrow-uscis" style="endArrow=blockThin;endFill=1;html=1;rounded=0;strokeColor=#64748B;strokeWidth=2;dashed=1;dashPattern=8 4;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="780" y="392" as="sourcePoint"/>
+            <mxPoint x="940" y="230" as="targetPoint"/>
+            <Array as="points">
+              <mxPoint x="860" y="392"/>
+              <mxPoint x="860" y="230"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arrow-uscis-label" value="Verifies status [API]" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontColor=#64748B;fontStyle=0;fontFamily=Arial;labelBackgroundColor=#FAFAFA;" vertex="1" parent="1">
+          <mxGeometry x="865" y="285" width="120" height="25" as="geometry"/>
+        </mxCell>
+
+        <!-- System to IRS -->
+        <mxCell id="arrow-irs" style="endArrow=blockThin;endFill=1;html=1;rounded=0;strokeColor=#64748B;strokeWidth=2;dashed=1;dashPattern=8 4;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=1;exitY=0.4;exitDx=0;exitDy=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="780" y="464" as="sourcePoint"/>
+            <mxPoint x="940" y="400" as="targetPoint"/>
+            <Array as="points">
+              <mxPoint x="860" y="464"/>
+              <mxPoint x="860" y="400"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arrow-irs-label" value="Validates tax [API]" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontColor=#64748B;fontStyle=0;fontFamily=Arial;labelBackgroundColor=#FAFAFA;" vertex="1" parent="1">
+          <mxGeometry x="865" y="418" width="120" height="25" as="geometry"/>
+        </mxCell>
+
+        <!-- System to Doc Verify -->
+        <mxCell id="arrow-docverify" style="endArrow=blockThin;endFill=1;html=1;rounded=0;strokeColor=#64748B;strokeWidth=2;dashed=1;dashPattern=8 4;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=1;exitY=0.6;exitDx=0;exitDy=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="780" y="536" as="sourcePoint"/>
+            <mxPoint x="940" y="570" as="targetPoint"/>
+            <Array as="points">
+              <mxPoint x="860" y="536"/>
+              <mxPoint x="860" y="570"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arrow-docverify-label" value="Verifies identity [API]" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontColor=#64748B;fontStyle=0;fontFamily=Arial;labelBackgroundColor=#FAFAFA;" vertex="1" parent="1">
+          <mxGeometry x="865" y="545" width="130" height="25" as="geometry"/>
+        </mxCell>
+
+        <!-- System to Email -->
+        <mxCell id="arrow-email" style="endArrow=blockThin;endFill=1;html=1;rounded=0;strokeColor=#64748B;strokeWidth=2;dashed=1;dashPattern=8 4;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=1;exitY=0.8;exitDx=0;exitDy=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="780" y="608" as="sourcePoint"/>
+            <mxPoint x="940" y="740" as="targetPoint"/>
+            <Array as="points">
+              <mxPoint x="860" y="608"/>
+              <mxPoint x="860" y="740"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arrow-email-label" value="Sends notifications" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontColor=#64748B;fontStyle=0;fontFamily=Arial;labelBackgroundColor=#FAFAFA;" vertex="1" parent="1">
+          <mxGeometry x="865" y="665" width="120" height="25" as="geometry"/>
+        </mxCell>
+
+        <!-- ==================== FOOTER ==================== -->
+        <mxCell id="footer" value="© 2026 Beacon Hill Immigration Platform | C4 System Context Diagram" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=11;fontColor=#94A3B8;fontStyle=2;fontFamily=Arial;" vertex="1" parent="1">
+          <mxGeometry x="450" y="920" width="500" height="25" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

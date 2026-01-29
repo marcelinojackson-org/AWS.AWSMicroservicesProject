@@ -1,0 +1,273 @@
+# ============================================
+# Beacon Hill Project - .gitignore
+# ============================================
+
+# --------------------------------------------
+# Operating System Files
+# --------------------------------------------
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# --------------------------------------------
+# IDE and Editor Files
+# --------------------------------------------
+.idea/
+.vscode/
+*.sublime-project
+*.sublime-workspace
+*.code-workspace
+.project
+.classpath
+.settings/
+*.iml
+
+# --------------------------------------------
+# .NET / C#
+# --------------------------------------------
+bin/
+obj/
+*.user
+*.userosscache
+*.suo
+*.cache
+*.dll
+*.exe
+*.pdb
+*.mdf
+*.ldf
+project.lock.json
+.vs/
+*.nupkg
+*.snupkg
+packages/
+*.binlog
+
+# User-specific files
+*.rsuser
+*.suo
+*.user
+*.sln.docstates
+
+# Build results
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+[Ww][Ii][Nn]32/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+# NuGet
+*.nupkg
+*.snupkg
+.nuget/
+packages/
+*.nuget.props
+*.nuget.targets
+
+# Publish output
+publish/
+out/
+
+# --------------------------------------------
+# Node.js / Angular
+# --------------------------------------------
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+.npm/
+.yarn/
+.pnp.*
+
+# Angular specific
+dist/
+.angular/
+*.tsbuildinfo
+.sass-cache/
+
+# TypeScript
+*.js.map
+*.tsbuildinfo
+
+# Environment files
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+*.env
+
+# Test coverage
+coverage/
+.nyc_output/
+
+# --------------------------------------------
+# Python (for AI/ML notebooks)
+# --------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+develop-eggs/
+downloads/
+eggs/
+.eggs/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# Jupyter Notebooks
+.ipynb_checkpoints/
+*.ipynb_checkpoints/
+
+# --------------------------------------------
+# Terraform
+# --------------------------------------------
+.terraform/
+.terraform.lock.hcl
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+!example.tfvars
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Terraform sensitive files
+*.auto.tfvars
+*.auto.tfvars.json
+
+# --------------------------------------------
+# Docker
+# --------------------------------------------
+*.log
+docker-compose.override.yml
+.docker/
+
+# --------------------------------------------
+# AWS
+# --------------------------------------------
+.aws/
+aws-exports.js
+samconfig.toml
+.aws-sam/
+
+# Lambda deployment packages
+*.zip
+package/
+
+# --------------------------------------------
+# Security & Secrets
+# --------------------------------------------
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+secrets/
+.secrets/
+credentials
+*.credentials
+api-keys.json
+service-account*.json
+
+# --------------------------------------------
+# Build & Deployment
+# --------------------------------------------
+build/
+artifacts/
+*.war
+*.jar
+
+# --------------------------------------------
+# Testing
+# --------------------------------------------
+TestResults/
+*.trx
+coverage/
+*.coverage
+*.coveragexml
+lcov.info
+.jest/
+
+# Load testing
+*.jtl
+*.csv
+
+# --------------------------------------------
+# Logs
+# --------------------------------------------
+logs/
+*.log
+npm-debug.log*
+
+# --------------------------------------------
+# Temporary Files
+# --------------------------------------------
+tmp/
+temp/
+*.tmp
+*.temp
+*.bak
+*.backup
+
+# --------------------------------------------
+# Documentation Build Output
+# --------------------------------------------
+_site/
+site/
+docs/_build/
+
+# --------------------------------------------
+# Project Specific
+# --------------------------------------------
+# Local development overrides
+local.settings.json
+appsettings.Development.json
+appsettings.Local.json
+
+# Uploaded documents (for local testing)
+uploads/
+documents/
+
+# ML Model artifacts (too large for git)
+models/
+*.h5
+*.pkl
+*.model
+*.pt
+*.pth
