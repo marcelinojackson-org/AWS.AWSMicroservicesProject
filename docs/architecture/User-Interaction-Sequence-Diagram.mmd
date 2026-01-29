@@ -1,0 +1,24 @@
+sequenceDiagram
+  participant User
+  participant Frontend
+  participant APIGateway
+  participant CaseManagementAPI
+  participant Database
+
+  User->>Frontend: Open Case Management Page
+  Frontend->>APIGateway: Request Case List
+  APIGateway->>CaseManagementAPI: Forward Request
+  CaseManagementAPI->>Database: Query Cases
+  Database-->>CaseManagementAPI: Return Case List
+  CaseManagementAPI-->>APIGateway: Return Case List
+  APIGateway-->>Frontend: Return Case List
+  Frontend-->>User: Display Case List
+
+  User->>Frontend: Select Case
+  Frontend->>APIGateway: Request Case Details
+  APIGateway->>CaseManagementAPI: Forward Request
+  CaseManagementAPI->>Database: Query Case Details
+  Database-->>CaseManagementAPI: Return Case Details
+  CaseManagementAPI-->>APIGateway: Return Case Details
+  APIGateway-->>Frontend: Return Case Details
+  Frontend-->>User: Display Case Details

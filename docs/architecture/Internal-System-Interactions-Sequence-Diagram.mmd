@@ -1,0 +1,25 @@
+sequenceDiagram
+  participant CaseManagementAPI
+  participant ComplianceTaxAPI
+  participant DocumentProcessingAPI
+  participant Database
+  participant EmailService
+  participant SMSService
+  participant TwilioAPI
+
+  CaseManagementAPI->>Database: Query User Data
+  Database-->>CaseManagementAPI: Return User Data
+  CaseManagementAPI->>ComplianceTaxAPI: Request Tax Calculation
+  ComplianceTaxAPI->>Database: Query Tax Data
+  Database-->>ComplianceTaxAPI: Return Tax Data
+  ComplianceTaxAPI-->>CaseManagementAPI: Return Tax Calculation
+  CaseManagementAPI->>DocumentProcessingAPI: Request Document Processing
+  DocumentProcessingAPI->>Database: Query Document Data
+  Database-->>DocumentProcessingAPI: Return Document Data
+  DocumentProcessingAPI-->>CaseManagementAPI: Return Document Processing Result
+  CaseManagementAPI->>EmailService: Send Email Notification
+  EmailService-->>CaseManagementAPI: Email Sent
+  CaseManagementAPI->>SMSService: Send SMS Notification
+  SMSService->>TwilioAPI: Send SMS
+  TwilioAPI-->>SMSService: SMS Sent
+  SMSService-->>CaseManagementAPI: SMS Sent

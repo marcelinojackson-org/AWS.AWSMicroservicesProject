@@ -1,0 +1,14 @@
+graph TD
+  A[Case Management API] --> B[User Service]
+  A --> C[Case Service]
+  A --> D[Notification Service]
+  B --> E[Database]
+  C --> F[Database]
+  D --> G[Email Service]
+  D --> H[SMS Service]
+  H --> I[Twilio API]
+  A --> J[Frontend]
+  J --> K[API Gateway]
+  K --> A
+  K --> L[Compliance Tax API]
+  K --> M[Document Processing API]

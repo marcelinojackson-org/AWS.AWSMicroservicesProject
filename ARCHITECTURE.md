@@ -1,367 +1,72 @@
-# 🏗️ Beacon Hill Platform - Architecture Overview
+<!-- [MermaidChart: 3bd74eea-f149-487e-b620-06b0f6bc3f6c] -->
+<!-- [MermaidChart: 5ce67a99-496e-46dc-8ecb-23f495664944] -->
+<!-- [MermaidChart: c91deb7f-4990-4c1d-b378-c0d7e99c628f] -->
+# Beacon Hill Project Architecture
 
-> This document provides a high-level overview of the Beacon Hill Immigration Platform architecture. For detailed diagrams, see the [docs/architecture/](docs/architecture/) directory.
+## Overview
 
----
+The Beacon Hill Project is a comprehensive system designed to manage and process various aspects of case management, compliance, and document processing. It is built using a microservices architecture, with each service handling specific functionalities. The system includes a frontend application, multiple backend services, and a robust database schema.
 
-## Table of Contents
+## Architecture Diagrams
 
-- [Architecture Principles](#architecture-principles)
-- [System Overview](#system-overview)
-- [Microservices Architecture](#microservices-architecture)
-- [Data Architecture](#data-architecture)
-- [Integration Architecture](#integration-architecture)
-- [Security Architecture](#security-architecture)
-- [Deployment Architecture](#deployment-architecture)
+- **System Context Diagram**: Provides a high-level overview of the system and its interactions with external systems. [View Diagram](docs/architecture/System-Context-Diagram.mmd)
+- **Container Diagram**: Details the containers (microservices, databases, etc.) and their interactions. [View Diagram](docs/architecture/Container-Diagram.mmd)
+- **Component Diagram**: Breaks down the components within each container and their interactions. [View Diagram](docs/architecture/Component-Diagram.mmd)
+- **Code Diagram**: Shows the class and function structure of the system. [View Diagram](docs/architecture/Code-Diagram.mmd)
+- **User Interaction Sequence Diagram**: Illustrates the sequence of interactions between the user and the system. [View Diagram](docs/architecture/User-Interaction-Sequence-Diagram.mmd)
+- **Internal System Interactions Sequence Diagram**: Details the internal interactions between system components. [View Diagram](docs/architecture/Internal-System-Interactions-Sequence-Diagram.mmd)
+- **Database Schema ER Diagram**: Provides a detailed view of the database schema, including tables, relationships, and attributes. [View Diagram](docs/architecture/Database-Schema-ER-Diagram.mmd)
 
----
+## Components
 
-## Architecture Principles
+### Frontend
 
-### 1. Cloud-Native First
-- Designed for AWS from the ground up
-- Leverage managed services over self-hosted
-- Auto-scaling and high availability by default
+- **Application**: The frontend application is built using modern web technologies such as React or Angular. It provides a user interface for interacting with the system.
+- **API Gateway**: The API Gateway routes requests to the appropriate backend services and handles authentication and rate limiting.
 
-### 2. Microservices & Domain-Driven Design
-- Services aligned with business domains
-- Loose coupling, high cohesion
-- Each service owns its data
+### Backend Services
 
-### 3. Event-Driven Architecture
-- Asynchronous communication where appropriate
-- Event sourcing for audit trails
-- CQRS for complex domains
+- **Case Management API**: Manages case-related operations such as creating, updating, and retrieving cases.
+- **Compliance Tax API**: Handles tax compliance and calculation.
+- **Document Processing API**: Manages document processing, including uploading, storing, and retrieving documents.
 
-### 4. Security by Design
-- Zero-trust networking
-- Encryption at rest and in transit
-- Principle of least privilege
+### Shared Libraries
 
-### 5. Observable Systems
-- Distributed tracing (X-Ray)
-- Centralized logging (CloudWatch)
-- Metrics and alerting
+- **BeaconHill.Common**: Contains common utility functions and models used across the system.
+- **BeaconHill.Domain**: Defines the domain models and business logic.
+- **BeaconHill.Infrastructure**: Provides infrastructure components such as database connections and logging.
 
----
+### External Services
 
-## System Overview
+- **Email Service**: Sends email notifications using an external email service provider.
+- **SMS Service**: Sends SMS notifications using Twilio.
 
-```
-                                     ┌─────────────────┐
-                                     │   CloudFront    │
-                                     │   (CDN + WAF)   │
-                                     └────────┬────────┘
-                                              │
-                         ┌────────────────────┼────────────────────┐
-                         │                    │                    │
-                         ▼                    ▼                    ▼
-                  ┌─────────────┐      ┌─────────────┐      ┌─────────────┐
-                  │   S3        │      │ API Gateway │      │  Cognito    │
-                  │  (Angular)  │      │   (REST)    │      │  (Auth)     │
-                  └─────────────┘      └──────┬──────┘      └─────────────┘
-                                              │
-                                              ▼
-                  ┌───────────────────────────────────────────────────────┐
-                  │                    VPC (Private)                       │
-                  │  ┌─────────────────────────────────────────────────┐  │
-                  │  │              Application Load Balancer           │  │
-                  │  └─────────────────────┬───────────────────────────┘  │
-                  │                        │                              │
-                  │     ┌──────────────────┼──────────────────┐          │
-                  │     │                  │                  │          │
-                  │     ▼                  ▼                  ▼          │
-                  │  ┌──────┐          ┌──────┐          ┌──────┐        │
-                  │  │ Case │          │ Doc  │          │Compli│        │
-                  │  │ Mgmt │          │ Proc │          │ance  │        │
-                  │  │ API  │          │ API  │          │ API  │        │
-                  │  └──┬───┘          └──┬───┘          └──┬───┘        │
-                  │     │                 │                 │            │
-                  │     │     ┌───────────┼───────────┐     │            │
-                  │     │     │           │           │     │            │
-                  │     ▼     ▼           ▼           ▼     ▼            │
-                  │  ┌──────────┐    ┌─────────┐   ┌──────────┐          │
-                  │  │ Aurora   │    │DynamoDB │   │ Aurora   │          │
-                  │  │PostgreSQL│    │   + S3  │   │PostgreSQL│          │
-                  │  └──────────┘    └─────────┘   └──────────┘          │
-                  │                                                       │
-                  └───────────────────────────────────────────────────────┘
-```
+## Database
 
----
+- **Database Schema**: The database schema is designed to support the various functionalities of the system. It includes tables for users, cases, documents, and tax records.
 
-## Microservices Architecture
+## Deployment
 
-### Service Decomposition
+- **Docker**: The system is containerized using Docker, making it easy to deploy and scale.
+- **Terraform**: Infrastructure as Code (IaC) is managed using Terraform, which provisions and configures the necessary AWS resources.
 
-| Service                 | Domain            | Database          | Key Responsibilities                    |
-| ----------------------- | ----------------- | ----------------- | --------------------------------------- |
-| **Case Management**     | Immigration Cases | Aurora PostgreSQL | Case lifecycle, applicants, assignments |
-| **Document Processing** | Documents & AI    | DynamoDB + S3     | Upload, OCR, classification, extraction |
-| **Compliance & Tax**    | Compliance        | Aurora + DynamoDB | Rules engine, tax calculations, audits  |
+## Design Decisions
 
-### Clean Architecture (Per Service)
+- **Microservices Architecture**: The system is designed as a microservices architecture to ensure scalability, maintainability, and fault tolerance.
+- **API Gateway**: An API Gateway is used to handle routing, authentication, and rate limiting, providing a single entry point for the frontend and external systems.
+- **Database Design**: The database schema is normalized to reduce redundancy and improve data integrity.
+- **Security**: Security is a top priority, with measures such as encryption, secure authentication, and regular security audits.
 
-```
-┌─────────────────────────────────────────────────────────────┐
-│                          API Layer                          │
-│  Controllers, Middleware, Filters, Request/Response Models  │
-└─────────────────────────────────┬───────────────────────────┘
-                                  │
-                                  ▼
-┌─────────────────────────────────────────────────────────────┐
-│                      Application Layer                       │
-│   Commands, Queries, Handlers, Validators, Mappings         │
-│                    (MediatR + CQRS)                         │
-└─────────────────────────────────┬───────────────────────────┘
-                                  │
-                                  ▼
-┌─────────────────────────────────────────────────────────────┐
-│                        Domain Layer                          │
-│     Entities, Value Objects, Domain Events, Interfaces      │
-│                  (No external dependencies)                  │
-└─────────────────────────────────┬───────────────────────────┘
-                                  │
-                                  ▼
-┌─────────────────────────────────────────────────────────────┐
-│                    Infrastructure Layer                      │
-│    EF Core, AWS SDK, Messaging, External API Clients        │
-└─────────────────────────────────────────────────────────────┘
-```
+## Future Enhancements
 
-### Inter-Service Communication
+- **CI/CD Pipeline**: Implement a continuous integration and continuous deployment (CI/CD) pipeline to automate the build, test, and deployment processes.
+- **Monitoring and Logging**: Enhance monitoring and logging to provide better visibility into the system's performance and health.
+- **User Authentication and Authorization**: Implement a more robust user authentication and authorization system, such as OAuth2 or OpenID Connect.
 
-```
-┌─────────────────────────────────────────────────────────────────────┐
-│                    Communication Patterns                            │
-├─────────────────────────────────────────────────────────────────────┤
-│                                                                      │
-│  Synchronous (HTTP/REST):                                           │
-│  ├── Client → API Gateway → Service                                 │
-│  └── Service → Service (via internal ALB)                           │
-│                                                                      │
-│  Asynchronous (Events):                                             │
-│  ├── Service → SNS Topic → SQS Queue → Service                      │
-│  ├── Service → MSK (Kafka) → Service                                │
-│  └── S3 Event → Lambda → Service                                    │
-│                                                                      │
-│  Orchestration (Workflows):                                         │
-│  └── Step Functions → Lambda/ECS Tasks → Services                   │
-│                                                                      │
-└─────────────────────────────────────────────────────────────────────┘
-```
+## Documentation
 
----
+For more detailed documentation, refer to the [docs](docs) directory.
 
-## Data Architecture
+## License
 
-### Database Strategy
-
-| Database                | Type         | Use Case                                           | Services              |
-| ----------------------- | ------------ | -------------------------------------------------- | --------------------- |
-| **Aurora PostgreSQL**   | Relational   | Structured data, complex queries, transactions     | Case Mgmt, Compliance |
-| **DynamoDB**            | NoSQL        | High-throughput, flexible schema, key-value access | Document Processing   |
-| **ElastiCache (Redis)** | Cache        | Session storage, API caching                       | All services          |
-| **S3**                  | Object Store | Documents, images, ML models                       | Document Processing   |
-
-### Data Flow
-
-```
-┌─────────────────────────────────────────────────────────────────────┐
-│                         Data Flow Diagram                            │
-├─────────────────────────────────────────────────────────────────────┤
-│                                                                      │
-│   [User] ──Upload──▶ [API Gateway] ──▶ [Doc Processing API]        │
-│                                              │                       │
-│                                              ▼                       │
-│                                        [S3 Raw Bucket]               │
-│                                              │                       │
-│                                              ▼                       │
-│                                   [Step Function Workflow]           │
-│                                              │                       │
-│                    ┌─────────────┬──────────┴──────────┐            │
-│                    ▼             ▼                     ▼            │
-│              [Textract]    [Comprehend]          [Custom ML]        │
-│                    │             │                     │            │
-│                    └─────────────┴──────────┬──────────┘            │
-│                                             ▼                        │
-│                                       [DynamoDB]                     │
-│                                       (Extracted)                    │
-│                                             │                        │
-│                                             ▼                        │
-│                                    [SNS Notification]                │
-│                                             │                        │
-│                          ┌──────────────────┴──────────────┐        │
-│                          ▼                                 ▼        │
-│                   [Case Mgmt API]                  [Compliance API]  │
-│                          │                                 │        │
-│                          ▼                                 ▼        │
-│                    [Aurora DB]                       [Aurora DB]    │
-│                                                                      │
-└─────────────────────────────────────────────────────────────────────┘
-```
-
----
-
-## Integration Architecture
-
-### External Integrations
-
-| System                | Integration Type | Purpose                  |
-| --------------------- | ---------------- | ------------------------ |
-| USCIS                 | API (Simulated)  | Case status verification |
-| IRS                   | API (Simulated)  | Tax data validation      |
-| Document Verification | Third-party API  | Identity verification    |
-| Email Service         | AWS SES          | Notifications            |
-
-### Event-Driven Integration
-
-```
-                    ┌─────────────────────────────────────┐
-                    │           Amazon MSK (Kafka)         │
-                    │                                      │
-                    │  Topics:                             │
-                    │  ├── case-events                     │
-                    │  ├── document-events                 │
-                    │  └── compliance-events               │
-                    │                                      │
-                    └───────────────┬─────────────────────┘
-                                    │
-              ┌─────────────────────┼─────────────────────┐
-              │                     │                     │
-              ▼                     ▼                     ▼
-        ┌──────────┐          ┌──────────┐          ┌──────────┐
-        │ Analytics│          │ Audit    │          │ Reporting│
-        │ Service  │          │ Logger   │          │ Service  │
-        └──────────┘          └──────────┘          └──────────┘
-```
-
----
-
-## Security Architecture
-
-### Defense in Depth
-
-```
-┌─────────────────────────────────────────────────────────────────────┐
-│                      Security Layers                                 │
-├─────────────────────────────────────────────────────────────────────┤
-│                                                                      │
-│  Layer 1: Edge Security                                             │
-│  ├── AWS WAF (Web Application Firewall)                             │
-│  ├── CloudFront (DDoS protection)                                   │
-│  └── Rate limiting at API Gateway                                   │
-│                                                                      │
-│  Layer 2: Network Security                                          │
-│  ├── VPC with private subnets                                       │
-│  ├── Security groups (least privilege)                              │
-│  ├── NACLs for subnet isolation                                     │
-│  └── VPC endpoints (no internet exposure)                           │
-│                                                                      │
-│  Layer 3: Identity & Access                                         │
-│  ├── Cognito (user authentication)                                  │
-│  ├── IAM roles (service-to-service)                                 │
-│  └── JWT validation at API Gateway                                  │
-│                                                                      │
-│  Layer 4: Data Security                                             │
-│  ├── Encryption at rest (KMS)                                       │
-│  ├── Encryption in transit (TLS 1.3)                                │
-│  ├── Secrets Manager for credentials                                │
-│  └── Field-level encryption for PII                                 │
-│                                                                      │
-│  Layer 5: Application Security                                      │
-│  ├── Input validation                                               │
-│  ├── OWASP Top 10 protections                                       │
-│  ├── Dependency scanning                                            │
-│  └── Container image scanning                                       │
-│                                                                      │
-└─────────────────────────────────────────────────────────────────────┘
-```
-
-### IAM Roles
-
-| Role                      | Purpose                     | Permissions                        |
-| ------------------------- | --------------------------- | ---------------------------------- |
-| `ECSTaskRole-CaseMgmt`    | Case Management service     | Aurora, SNS publish, X-Ray         |
-| `ECSTaskRole-DocProc`     | Document Processing service | S3, DynamoDB, Textract, Comprehend |
-| `ECSTaskRole-Compliance`  | Compliance service          | Aurora, DynamoDB, SNS publish      |
-| `LambdaRole-DocProcessor` | Document processing Lambda  | S3, Textract, DynamoDB             |
-
----
-
-## Deployment Architecture
-
-### Multi-Environment Strategy
-
-```
-┌─────────────────────────────────────────────────────────────────────┐
-│                    Environment Topology                              │
-├─────────────────────────────────────────────────────────────────────┤
-│                                                                      │
-│  ┌─────────────────────────────────────────────────────────────┐   │
-│  │                    Production (us-east-1)                    │   │
-│  │  ├── Multi-AZ deployment                                     │   │
-│  │  ├── Aurora with read replicas                               │   │
-│  │  ├── ECS with auto-scaling (2-10 tasks)                      │   │
-│  │  └── CloudFront global distribution                          │   │
-│  └─────────────────────────────────────────────────────────────┘   │
-│                              ▲                                       │
-│                              │ Promotion                             │
-│  ┌─────────────────────────────────────────────────────────────┐   │
-│  │                    Staging (us-east-1)                       │   │
-│  │  ├── Production-like configuration                           │   │
-│  │  ├── E2E and load testing                                    │   │
-│  │  └── Manual approval gate                                    │   │
-│  └─────────────────────────────────────────────────────────────┘   │
-│                              ▲                                       │
-│                              │ Auto-deploy                           │
-│  ┌─────────────────────────────────────────────────────────────┐   │
-│  │                    Development (us-east-1)                   │   │
-│  │  ├── Single-AZ (cost optimization)                           │   │
-│  │  ├── Smaller instance sizes                                  │   │
-│  │  └── Auto-deploy from develop branch                         │   │
-│  └─────────────────────────────────────────────────────────────┘   │
-│                                                                      │
-└─────────────────────────────────────────────────────────────────────┘
-```
-
-### Deployment Pipeline
-
-```
-┌─────┐   ┌───────┐   ┌──────┐   ┌─────────┐   ┌─────────┐   ┌──────┐
-│Code │──▶│ Build │──▶│ Test │──▶│ Scan    │──▶│ Deploy  │──▶│ Prod │
-│Push │   │       │   │      │   │         │   │ Staging │   │      │
-└─────┘   └───────┘   └──────┘   └─────────┘   └─────────┘   └──────┘
-             │           │           │             │            │
-           Docker     xUnit      SonarQube      E2E Tests   Blue/Green
-           Build      Jasmine    Snyk           Load Tests  Canary
-           Push       Cypress    Trivy
-           to ECR
-```
-
----
-
-## Technology Decisions
-
-See [docs/architecture/adr/](docs/architecture/adr/) for detailed Architecture Decision Records.
-
-| Decision                | Choice         | Rationale                                    |
-| ----------------------- | -------------- | -------------------------------------------- |
-| Container Orchestration | ECS Fargate    | Serverless containers, no cluster management |
-| API Framework           | ASP.NET Core 8 | Performance, C# ecosystem, mature            |
-| Frontend Framework      | Angular 17     | Enterprise-ready, TypeScript, NgRx           |
-| IaC Tool                | Terraform      | Multi-cloud capable, large community         |
-| Messaging               | MSK + SNS/SQS  | MSK for streams, SNS/SQS for pub/sub         |
-| AI/ML                   | AWS Native     | Textract, Comprehend, Bedrock integration    |
-
----
-
-## Next Steps
-
-1. Review [docs/architecture/](docs/architecture/) for detailed diagrams
-2. See [docs/api-specs/](docs/api-specs/) for API contracts
-3. Follow [docs/runbooks/](docs/runbooks/) for deployment procedures
-
----
-
-*Last Updated: 2026-01-29*
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.

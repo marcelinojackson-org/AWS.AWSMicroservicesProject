@@ -1,0 +1,27 @@
+erDiagram
+  USER {
+    id INT
+    name VARCHAR
+    email VARCHAR
+  }
+  CASE {
+    id INT
+    user_id INT
+    title VARCHAR
+    description TEXT
+  }
+  DOCUMENT {
+    id INT
+    case_id INT
+    file_path VARCHAR
+    created_at TIMESTAMP
+  }
+  TAX {
+    id INT
+    case_id INT
+    amount DECIMAL
+    status VARCHAR
+  }
+  USER ||--o{ CASE : owns
+  CASE ||--o{ DOCUMENT : contains
+  CASE ||--o{ TAX : involves
