@@ -47,5 +47,5 @@ terraform destroy
 ## State Management
 
 Terraform state is stored in S3 with DynamoDB locking:
-- Bucket: `beacon-hill-terraform-state`
-- Lock table: `beacon-hill-terraform-locks`
+- Bucket: `aws-microservices-project-terraform-state`
+- Lock table: `aws-microservices-project-terraform-locks`

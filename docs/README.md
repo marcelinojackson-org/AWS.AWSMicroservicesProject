@@ -1,4 +1,4 @@
-# 📚 Beacon Hill Documentation
+# 📚 AWS Microservices Project Documentation
 
 This directory contains all project documentation organized by category.
 

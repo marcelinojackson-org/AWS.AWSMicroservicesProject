@@ -1,4 +1,4 @@
-# BeaconHill.Infrastructure
+# AWSMicroservicesProject.Infrastructure
 
 Infrastructure services for data access, messaging, and external integrations.
 

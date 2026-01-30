@@ -1,5 +1,5 @@
 # ============================================
-# Beacon Hill Project - .gitignore
+# AWS Microservices Project - .gitignore
 # ============================================
 
 # --------------------------------------------
@@ -95,6 +95,7 @@ yarn-error.log*
 .npm/
 .yarn/
 .pnp.*
+*.bkp
 
 # Angular specific
 dist/

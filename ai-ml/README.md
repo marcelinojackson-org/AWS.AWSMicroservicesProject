@@ -1,6 +1,6 @@
 # 🤖 AI/ML Components
 
-Machine learning models and AI integrations for the Beacon Hill platform.
+Machine learning models and AI integrations for the AWS Microservices Project platform.
 
 ## Components
 

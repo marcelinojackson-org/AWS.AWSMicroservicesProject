@@ -1,4 +1,4 @@
-# 📖 Beacon Hill Glossary
+# 📖 AWS Microservices Project Glossary
 
 > Immigration and technical terminology used throughout the project.
 

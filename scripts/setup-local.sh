@@ -1,11 +1,11 @@
 #!/bin/bash
 # ============================================
-# Beacon Hill - Local Development Setup
+# AWS Microservices Project - Local Development Setup
 # ============================================
 
 set -e
 
-echo "🏛️ Beacon Hill - Local Development Setup"
+echo "🏛️ AWS Microservices Project - Local Development Setup"
 echo "=========================================="
 
 # Check prerequisites
@@ -43,8 +43,8 @@ cd ../..
 # Install npm packages
 echo ""
 echo "📦 Installing npm packages..."
-if [ -f "src/frontend/beacon-hill-portal/package.json" ]; then
-    cd src/frontend/beacon-hill-portal
+if [ -f "src/frontend/aws-microservices-project-portal/package.json" ]; then
+    cd src/frontend/aws-microservices-project-portal
     npm install
     cd ../../..
 else
@@ -65,5 +65,5 @@ echo "✅ Local setup complete!"
 echo ""
 echo "Next steps:"
 echo "  1. Start backend: cd src/backend && dotnet run --project services/CaseManagement.API"
-echo "  2. Start frontend: cd src/frontend/beacon-hill-portal && npm start"
+echo "  2. Start frontend: cd src/frontend/aws-microservices-project-portal && npm start"
 echo "  3. Open: http://localhost:4200"

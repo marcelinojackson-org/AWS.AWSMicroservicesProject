@@ -1,4 +1,4 @@
-# BeaconHill.Common
+# AWSMicroservicesProject.Common
 
 Shared utilities, DTOs, and extensions used across all services.
 

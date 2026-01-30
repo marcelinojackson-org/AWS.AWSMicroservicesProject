@@ -1,6 +1,6 @@
-# Contributing to Beacon Hill Platform
+# Contributing to AWS Microservices Project Platform
 
-Thank you for your interest in contributing to the Beacon Hill Immigration Platform. This document provides guidelines and best practices for contributing to the project.
+Thank you for your interest in contributing to the AWS Microservices Project Immigration Platform. This document provides guidelines and best practices for contributing to the project.
 
 ---
 
@@ -42,8 +42,8 @@ AWS CLI v2
 
 ```bash
 # Clone the repository
-git clone https://github.com/marcelino-jackson/BeaconHillProject.git
-cd BeaconHillProject
+git clone https://github.com/marcelinojackson-org/AWS.AWSMicroservicesProject.git
+cd AWSMicroservicesProject
 
 # Run setup script
 ./scripts/setup-local.sh
@@ -304,7 +304,7 @@ cd src/backend
 dotnet test --collect:"XPlat Code Coverage"
 
 # Frontend unit tests
-cd src/frontend/beacon-hill-portal
+cd src/frontend/aws-microservices-project-portal
 npm run test:coverage
 
 # E2E tests
@@ -327,4 +327,4 @@ For questions about contributing, please:
 
 ---
 
-*Thank you for contributing to Beacon Hill!*
+*Thank you for contributing to AWS Microservices Project!*

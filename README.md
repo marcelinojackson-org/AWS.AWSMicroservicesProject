@@ -1,8 +1,8 @@
-# Beacon Hill Project
+# AWS Microservices Project
 
 ## Overview
 
-The Beacon Hill Project is a comprehensive system designed to manage and process various aspects of case management, compliance, and document processing. It includes multiple microservices, a frontend application, and a robust database schema.
+The AWS Microservices Project is a comprehensive system designed to manage and process various aspects of case management, compliance, and document processing. It includes multiple microservices, a frontend application, and a robust database schema.
 
 ## Architecture Diagrams
 
@@ -27,8 +27,8 @@ The Beacon Hill Project is a comprehensive system designed to manage and process
 
 1. Clone the repository:
    ```sh
-   git clone https://github.com/marcelino-jackson/BeaconHillProject.git
-   cd BeaconHillProject
+   git clone https://github.com/marcelinojackson-org/AWS.AWSMicroservicesProject.git
+   cd AWSMicroservicesProject
    ```
 2. Install dependencies:
    ```sh

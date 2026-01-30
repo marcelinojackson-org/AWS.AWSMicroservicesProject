@@ -9,5 +9,5 @@ import { RouterOutlet } from '@angular/router';
   styleUrl: './app.component.css'
 })
 export class AppComponent {
-  title = 'beacon-hill-portal';
+  title = 'aws-microservices-project-portal';
 }

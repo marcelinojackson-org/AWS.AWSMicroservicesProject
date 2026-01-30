@@ -27,10 +27,10 @@ Documentation for testing strategy and practices.
 ./scripts/run-all-tests.sh
 
 # Backend only
-dotnet test src/backend/BeaconHill.sln
+dotnet test src/backend/AWSMicroservicesProject.sln
 
 # Frontend only
-cd src/frontend/beacon-hill-portal && npm test
+cd src/frontend/aws-microservices-project-portal && npm test
 
 # E2E
 npm run e2e

@@ -1,12 +1,12 @@
 # ⚙️ Backend Source Code
 
-.NET Core 8 microservices for the Beacon Hill platform.
+.NET Core 8 microservices for the AWS Microservices Project platform.
 
 ## Solution Structure
 
 ```
 backend/
-├── BeaconHill.sln                   # Solution file
+├── AWSMicroservicesProject.sln                   # Solution file
 │
 ├── services/                        # Microservices (APIs)
 │   ├── CaseManagement.API/          # Case lifecycle management
@@ -14,12 +14,12 @@ backend/
 │   └── ComplianceTax.API/           # Compliance & tax calculations
 │
 ├── shared/                          # Shared libraries
-│   ├── BeaconHill.Common/           # Utilities, DTOs, extensions
-│   ├── BeaconHill.Domain/           # Domain models, events
-│   └── BeaconHill.Infrastructure/   # Data access, messaging
+│   ├── AWSMicroservicesProject.Common/           # Utilities, DTOs, extensions
+│   ├── AWSMicroservicesProject.Domain/           # Domain models, events
+│   └── AWSMicroservicesProject.Infrastructure/   # Data access, messaging
 │
 └── functions/                       # AWS Lambda functions
-    └── BeaconHill.Lambdas/          # Serverless functions
+    └── AWSMicroservicesProject.Lambdas/          # Serverless functions
 ```
 
 ## Architecture

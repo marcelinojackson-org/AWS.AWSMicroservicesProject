@@ -1,6 +1,6 @@
 # 🧪 Tests
 
-All test suites for the Beacon Hill platform.
+All test suites for the AWS Microservices Project platform.
 
 ## Test Structure
 
@@ -33,7 +33,7 @@ tests/
 cd src/backend && dotnet test
 
 # Frontend unit tests
-cd src/frontend/beacon-hill-portal && npm test
+cd src/frontend/aws-microservices-project-portal && npm test
 
 # Integration tests
 cd tests/integration && dotnet test

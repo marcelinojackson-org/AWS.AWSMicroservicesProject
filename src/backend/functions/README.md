@@ -1,4 +1,4 @@
-# BeaconHill.Lambdas
+# AWSMicroservicesProject.Lambdas
 
 AWS Lambda functions for serverless processing.
 

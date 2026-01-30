@@ -1,6 +1,6 @@
 # 📡 API Specifications
 
-This directory contains OpenAPI 3.0 specifications for all Beacon Hill APIs.
+This directory contains OpenAPI 3.0 specifications for all AWS Microservices Project APIs.
 
 ## API Index
 

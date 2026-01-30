@@ -3,7 +3,7 @@
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
-    "beacon-hill-portal": {
+    "aws-microservices-project-portal": {
       "projectType": "application",
       "schematics": {},
       "root": "",
@@ -13,7 +13,7 @@
         "build": {
           "builder": "@angular-devkit/build-angular:application",
           "options": {
-            "outputPath": "dist/beacon-hill-portal",
+            "outputPath": "dist/aws-microservices-project-portal",
             "index": "src/index.html",
             "browser": "src/main.ts",
             "polyfills": [
@@ -57,10 +57,10 @@
           "builder": "@angular-devkit/build-angular:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "beacon-hill-portal:build:production"
+              "buildTarget": "aws-microservices-project-portal:build:production"
             },
             "development": {
-              "buildTarget": "beacon-hill-portal:build:development"
+              "buildTarget": "aws-microservices-project-portal:build:development"
             }
           },
           "defaultConfiguration": "development"
@@ -68,7 +68,7 @@
         "extract-i18n": {
           "builder": "@angular-devkit/build-angular:extract-i18n",
           "options": {
-            "buildTarget": "beacon-hill-portal:build"
+            "buildTarget": "aws-microservices-project-portal:build"
           }
         },
         "test": {

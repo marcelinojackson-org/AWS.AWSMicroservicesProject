@@ -1,4 +1,4 @@
-# BeaconHill.Domain
+# AWSMicroservicesProject.Domain
 
 Core domain models following Domain-Driven Design principles.
 

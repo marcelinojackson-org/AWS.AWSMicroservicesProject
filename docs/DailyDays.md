@@ -3,13 +3,13 @@
 ## Phase 0: Initial Setup
 
 ### What Was Done:
-- **Created the .NET Solution File (`BeaconHill.sln`)**:
+- **Created the .NET Solution File (`AWSMicroservicesProject.sln`)**:
   - The solution file was created to manage the backend projects.
-  - Projects included: `BeaconHill.Common`, `CaseManagement.API`, `DocumentProcessing.API`, `ComplianceTax.API`.
+  - Projects included: `AWSMicroservicesProject.Common`, `CaseManagement.API`, `DocumentProcessing.API`, `ComplianceTax.API`.
 
 - **Created the Angular Workspace File (`angular.json`)**:
   - The Angular workspace file was created to manage the frontend project.
-  - The Angular project was initialized in the `src/frontend/beacon-hill-portal` directory.
+  - The Angular project was initialized in the `src/frontend/aws-microservices-project-portal` directory.
 
 - **Initialized the Angular Project**:
   - The Angular project was set up with the necessary configuration.
@@ -23,7 +23,7 @@
 - **Running the Angular Project**:
   - The Angular project can be started using the command:
     ```sh
-    cd src/frontend/beacon-hill-portal && ng serve
+    cd src/frontend/aws-microservices-project-portal && ng serve
     ```
   - This will start the development server, and the application can be accessed at `http://localhost:4200`.
 

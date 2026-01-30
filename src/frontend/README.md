@@ -1,11 +1,11 @@
 # 🖥️ Frontend Source Code
 
-Angular 17+ single-page application for the Beacon Hill platform.
+Angular 17+ single-page application for the AWS Microservices Project platform.
 
 ## Directory Structure
 
 ```
-beacon-hill-portal/
+aws-microservices-project-portal/
 ├── src/
 │   ├── app/
 │   │   ├── core/                    # Singleton services
@@ -33,7 +33,7 @@ beacon-hill-portal/
 ## Quick Start
 
 ```bash
-cd beacon-hill-portal
+cd aws-microservices-project-portal
 npm install
 npm start
 # Open http://localhost:4200

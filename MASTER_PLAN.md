@@ -1,4 +1,4 @@
-# 🏛️ Beacon Hill Immigration Platform - Master Execution Plan
+# 🏛️ AWS Microservices Project Immigration Platform - Master Execution Plan
 
 > **Project**: Enterprise Immigration Management Platform  
 > **Created**: 2026-01-29  
@@ -334,12 +334,12 @@ ServiceName.Infrastructure/
 ## ✅ Deliverables
 | Item | Path | Status |
 |------|------|--------|
-| BeaconHill.sln | `/src/backend/BeaconHill.sln` | ⏳ |
+| AWSMicroservicesProject.sln | `/src/backend/AWSMicroservicesProject.sln` | ⏳ |
 | Case Management API | `/src/backend/services/CaseManagement.API/` | ⏳ |
 | Document Processing API | `/src/backend/services/DocumentProcessing.API/` | ⏳ |
 | Compliance Tax API | `/src/backend/services/ComplianceTax.API/` | ⏳ |
-| Shared Domain | `/src/backend/shared/BeaconHill.Domain/` | ⏳ |
-| Shared Infrastructure | `/src/backend/shared/BeaconHill.Infrastructure/` | ⏳ |
+| Shared Domain | `/src/backend/shared/AWSMicroservicesProject.Domain/` | ⏳ |
+| Shared Infrastructure | `/src/backend/shared/AWSMicroservicesProject.Infrastructure/` | ⏳ |
 | Unit Tests | `/tests/unit/` | ⏳ |
 | Integration Tests | `/tests/integration/` | ⏳ |
 | OpenAPI Specs | `/docs/api-specs/` | ⏳ |
@@ -433,7 +433,7 @@ State Management (NgRx):
 ## ✅ Deliverables
 | Item | Path | Status |
 |------|------|--------|
-| Angular Workspace | `/src/frontend/beacon-hill-portal/` | ⏳ |
+| Angular Workspace | `/src/frontend/aws-microservices-project-portal/` | ⏳ |
 | Core Module | `/src/frontend/.../core/` | ⏳ |
 | Shared Components | `/src/frontend/.../shared/` | ⏳ |
 | Feature Modules | `/src/frontend/.../features/` | ⏳ |
@@ -508,10 +508,10 @@ AWS Service Mapping:
 │  │   └── sessions-table                                         │
 │  ├── ElastiCache Redis (Caching)                                │
 │  └── S3 Buckets                                                 │
-│      ├── beacon-hill-documents (raw uploads)                    │
-│      ├── beacon-hill-processed (processed docs)                 │
-│      ├── beacon-hill-frontend (Angular app)                     │
-│      └── beacon-hill-logs (access logs)                         │
+│      ├── aws-microservices-project-documents (raw uploads)                    │
+│      ├── aws-microservices-project-processed (processed docs)                 │
+│      ├── aws-microservices-project-frontend (Angular app)                     │
+│      └── aws-microservices-project-logs (access logs)                         │
 ├─────────────────────────────────────────────────────────────────┤
 │  AI/ML SERVICES                                                  │
 │  ├── Amazon Textract (OCR)                                      │

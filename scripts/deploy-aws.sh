@@ -1,6 +1,6 @@
 #!/bin/bash
 # ============================================
-# Beacon Hill - AWS Deployment Script
+# AWS Microservices Project - AWS Deployment Script
 # ============================================
 
 set -e
@@ -11,7 +11,7 @@ set -e
 ENVIRONMENT=${1:-dev}
 VALID_ENVS=("dev" "staging" "prod")
 
-echo "🏛️ Beacon Hill - AWS Deployment"
+echo "🏛️ AWS Microservices Project - AWS Deployment"
 echo "================================"
 echo "Environment: $ENVIRONMENT"
 echo ""
@@ -61,28 +61,28 @@ aws ecr get-login-password --region us-east-1 | docker login --username AWS --pa
 # Build backend services
 for service in CaseManagement DocumentProcessing ComplianceTax; do
     echo "   Building $service..."
-    docker build -t beacon-hill-${service,,}-api:latest \
+    docker build -t aws-microservices-project-${service,,}-api:latest \
         -f devops/docker/Dockerfile.dotnet \
         --build-arg SERVICE_NAME=${service}.API \
         src/backend/
-    docker tag beacon-hill-${service,,}-api:latest $ECR_REGISTRY/beacon-hill-${service,,}-api:latest
-    docker push $ECR_REGISTRY/beacon-hill-${service,,}-api:latest
+    docker tag aws-microservices-project-${service,,}-api:latest $ECR_REGISTRY/aws-microservices-project-${service,,}-api:latest
+    docker push $ECR_REGISTRY/aws-microservices-project-${service,,}-api:latest
 done
 
 # Build frontend
 echo "   Building frontend..."
-docker build -t beacon-hill-portal:latest \
+docker build -t aws-microservices-project-portal:latest \
     -f devops/docker/Dockerfile.angular \
-    src/frontend/beacon-hill-portal/
-docker tag beacon-hill-portal:latest $ECR_REGISTRY/beacon-hill-portal:latest
-docker push $ECR_REGISTRY/beacon-hill-portal:latest
+    src/frontend/aws-microservices-project-portal/
+docker tag aws-microservices-project-portal:latest $ECR_REGISTRY/aws-microservices-project-portal:latest
+docker push $ECR_REGISTRY/aws-microservices-project-portal:latest
 
 # Update ECS services
 echo ""
 echo "🚀 Updating ECS services..."
-aws ecs update-service --cluster beacon-hill-$ENVIRONMENT --service case-management-api --force-new-deployment
-aws ecs update-service --cluster beacon-hill-$ENVIRONMENT --service document-processing-api --force-new-deployment
-aws ecs update-service --cluster beacon-hill-$ENVIRONMENT --service compliance-tax-api --force-new-deployment
+aws ecs update-service --cluster aws-microservices-project-$ENVIRONMENT --service case-management-api --force-new-deployment
+aws ecs update-service --cluster aws-microservices-project-$ENVIRONMENT --service document-processing-api --force-new-deployment
+aws ecs update-service --cluster aws-microservices-project-$ENVIRONMENT --service compliance-tax-api --force-new-deployment
 
 echo ""
 echo "✅ Deployment complete!"

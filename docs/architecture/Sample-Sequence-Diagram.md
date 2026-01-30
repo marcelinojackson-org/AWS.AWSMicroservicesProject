@@ -1,6 +1,6 @@
 # Case Creation Sequence Diagram
 
-> This diagram shows the sequence of interactions when an Immigration Officer creates a new case in the Beacon Hill platform.
+> This diagram shows the sequence of interactions when an Immigration Officer creates a new case in the AWS Microservices Project platform.
 
 ## Use Case: UC-01 - Create New Immigration Case
 
@@ -116,7 +116,7 @@ sequenceDiagram
 ## Notes
 
 ### Success Scenario
-1. Officer logs into the Beacon Hill portal
+1. Officer logs into the AWS Microservices Project portal
 2. Navigates to "New Case" wizard
 3. Enters applicant personal information
 4. Selects visa type (H-1B, L-1, EB-5, etc.)

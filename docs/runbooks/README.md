@@ -1,6 +1,6 @@
 # 📘 Deployment Runbooks
 
-Step-by-step procedures for deploying and operating the Beacon Hill platform.
+Step-by-step procedures for deploying and operating the AWS Microservices Project platform.
 
 ## Runbook Index
 

@@ -1,9 +1,9 @@
 #!/bin/bash
 # ============================================
-# Beacon Hill - Verify Local Setup
+# AWS Microservices Project - Verify Local Setup
 # ============================================
 
-echo "🏛️ Beacon Hill - Setup Verification"
+echo "🏛️ AWS Microservices Project - Setup Verification"
 echo "===================================="
 echo ""
 

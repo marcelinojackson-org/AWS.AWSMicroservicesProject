@@ -1,11 +1,11 @@
 #!/bin/bash
 # ============================================
-# Beacon Hill - Run All Tests
+# AWS Microservices Project - Run All Tests
 # ============================================
 
 set -e
 
-echo "🏛️ Beacon Hill - Test Runner"
+echo "🏛️ AWS Microservices Project - Test Runner"
 echo "============================="
 echo ""
 
@@ -25,8 +25,8 @@ cd ../..
 # Frontend unit tests
 echo ""
 echo "🧪 Running frontend unit tests..."
-if [ -f "src/frontend/beacon-hill-portal/package.json" ]; then
-    cd src/frontend/beacon-hill-portal
+if [ -f "src/frontend/aws-microservices-project-portal/package.json" ]; then
+    cd src/frontend/aws-microservices-project-portal
     if npm run test -- --watch=false --browsers=ChromeHeadless; then
         echo "   ✅ Frontend tests passed"
     else

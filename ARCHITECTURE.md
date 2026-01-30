@@ -1,11 +1,11 @@
 <!-- [MermaidChart: 3bd74eea-f149-487e-b620-06b0f6bc3f6c] -->
 <!-- [MermaidChart: 5ce67a99-496e-46dc-8ecb-23f495664944] -->
 <!-- [MermaidChart: c91deb7f-4990-4c1d-b378-c0d7e99c628f] -->
-# Beacon Hill Project Architecture
+# AWS Microservices Project Architecture
 
 ## Overview
 
-The Beacon Hill Project is a comprehensive system designed to manage and process various aspects of case management, compliance, and document processing. It is built using a microservices architecture, with each service handling specific functionalities. The system includes a frontend application, multiple backend services, and a robust database schema.
+The AWS Microservices Project is a comprehensive system designed to manage and process various aspects of case management, compliance, and document processing. It is built using a microservices architecture, with each service handling specific functionalities. The system includes a frontend application, multiple backend services, and a robust database schema.
 
 ## Architecture Diagrams
 
@@ -32,9 +32,9 @@ The Beacon Hill Project is a comprehensive system designed to manage and process
 
 ### Shared Libraries
 
-- **BeaconHill.Common**: Contains common utility functions and models used across the system.
-- **BeaconHill.Domain**: Defines the domain models and business logic.
-- **BeaconHill.Infrastructure**: Provides infrastructure components such as database connections and logging.
+- **AWSMicroservicesProject.Common**: Contains common utility functions and models used across the system.
+- **AWSMicroservicesProject.Domain**: Defines the domain models and business logic.
+- **AWSMicroservicesProject.Infrastructure**: Provides infrastructure components such as database connections and logging.
 
 ### External Services
 
