@@ -1,0 +1,74 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/29.3.0 Chrome/140.0.7339.249 Electron/38.7.2 Safari/537.36" version="29.3.0">
+  <diagram id="aws-microservices-project-code-diagram" name="Code Diagram">
+    <mxGraphModel dx="1241" dy="737" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1000" background="#FAFAFA" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=26;fontStyle=1;fontColor=#1E3A5F;fontFamily=Arial;" value="AWS Microservices Project - Code Diagram" vertex="1">
+          <mxGeometry height="40" width="800" x="300" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=14;fontColor=#64748B;fontFamily=Arial;" value="Clean Architecture Layers (Example: Case Management Service)" vertex="1">
+          <mxGeometry height="30" width="700" x="350" y="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="service-label" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=16;fontStyle=1;fontColor=#1E3A5F;fontFamily=Arial;" value="Service: Case Management" vertex="1">
+          <mxGeometry height="30" width="320" x="140" y="170" as="geometry" />
+        </mxCell>
+
+        <mxCell id="api-layer" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#3B82F6;strokeColor=#1D4ED8;strokeWidth=2;fontColor=#FFFFFF;fontStyle=1;fontSize=14;fontFamily=Arial;" value="API Layer&#xa;Controllers / Middleware" vertex="1">
+          <mxGeometry height="90" width="220" x="140" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="app-layer" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#94A3B8;strokeWidth=2;fontColor=#1E3A5F;fontStyle=1;fontSize=14;fontFamily=Arial;" value="Application Layer&#xa;Commands / Queries / Handlers" vertex="1">
+          <mxGeometry height="90" width="260" x="400" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="domain-layer" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#94A3B8;strokeWidth=2;fontColor=#1E3A5F;fontStyle=1;fontSize=14;fontFamily=Arial;" value="Domain Layer&#xa;Entities / Value Objects / Events" vertex="1">
+          <mxGeometry height="90" width="260" x="700" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="infra-layer" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#94A3B8;strokeWidth=2;fontColor=#1E3A5F;fontStyle=1;fontSize=14;fontFamily=Arial;" value="Infrastructure Layer&#xa;Persistence / Messaging / External" vertex="1">
+          <mxGeometry height="90" width="280" x="1000" y="220" as="geometry" />
+        </mxCell>
+
+        <mxCell id="db" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#64748B;strokeWidth=2;fontColor=#1E3A5F;fontSize=13;fontFamily=Arial;" value="Aurora PostgreSQL" vertex="1">
+          <mxGeometry height="70" width="200" x="1040" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="bus" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#64748B;strokeWidth=2;fontColor=#1E3A5F;fontSize=13;fontFamily=Arial;" value="SNS / SQS" vertex="1">
+          <mxGeometry height="70" width="200" x="1040" y="470" as="geometry" />
+        </mxCell>
+        <mxCell id="cache" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#64748B;strokeWidth=2;fontColor=#1E3A5F;fontSize=13;fontFamily=Arial;" value="ElastiCache" vertex="1">
+          <mxGeometry height="70" width="200" x="1040" y="560" as="geometry" />
+        </mxCell>
+
+        <mxCell id="edge-api-app" edge="1" parent="1" source="api-layer" target="app-layer" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#64748B;strokeWidth=2;endArrow=blockThin;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-app-domain" edge="1" parent="1" source="app-layer" target="domain-layer" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#64748B;strokeWidth=2;endArrow=blockThin;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-domain-infra" edge="1" parent="1" source="domain-layer" target="infra-layer" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#64748B;strokeWidth=2;endArrow=blockThin;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-infra-db" edge="1" parent="1" source="infra-layer" target="db" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#64748B;strokeWidth=2;endArrow=blockThin;endFill=1;exitX=1;exitY=0.5;entryX=1;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1330" y="415" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-infra-bus" edge="1" parent="1" source="infra-layer" target="bus" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#64748B;strokeWidth=2;endArrow=blockThin;endFill=1;exitX=1;exitY=0.5;entryX=1;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1330" y="505" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-infra-cache" edge="1" parent="1" source="infra-layer" target="cache" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#64748B;strokeWidth=2;endArrow=blockThin;endFill=1;exitX=1;exitY=0.5;entryX=1;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1330" y="595" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

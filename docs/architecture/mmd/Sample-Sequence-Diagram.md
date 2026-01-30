@@ -9,7 +9,7 @@
 ## Sequence Diagram
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': { 'background': '#FAFAFA', 'primaryColor': '#3B82F6', 'primaryTextColor': '#1E3A5F', 'primaryBorderColor': '#1D4ED8', 'lineColor': '#64748B', 'secondaryColor': '#E2E8F0', 'tertiaryColor': '#F1F5F9', 'noteBkgColor': '#3B82F6', 'noteTextColor': '#FFFFFF', 'noteBorderColor': '#1D4ED8', 'actorBkg': '#22C55E', 'actorBorder': '#16A34A', 'actorTextColor': '#FFFFFF', 'actorLineColor': '#64748B', 'signalColor': '#64748B', 'signalTextColor': '#1E3A5F', 'labelBoxBkgColor': '#F1F5F9', 'labelBoxBorderColor': '#94A3B8', 'labelTextColor': '#1E3A5F', 'loopTextColor': '#1E3A5F', 'activationBorderColor': '#3B82F6', 'activationBkgColor': '#DBEAFE', 'sequenceNumberColor': '#FFFFFF'}}}%%
+%%{init: {'theme': 'base', 'themeVariables': { 'background': '#FAFAFA', 'primaryColor': '#3B82F6', 'primaryTextColor': '#1E3A5F', 'primaryBorderColor': '#1D4ED8', 'secondaryColor': '#F1F5F9', 'secondaryTextColor': '#1E3A5F', 'secondaryBorderColor': '#94A3B8', 'tertiaryColor': '#FFFFFF', 'lineColor': '#64748B', 'fontFamily': 'Arial', 'noteBkgColor': '#3B82F6', 'noteTextColor': '#FFFFFF', 'noteBorderColor': '#1D4ED8', 'actorBkg': '#22C55E', 'actorBorder': '#16A34A', 'actorTextColor': '#FFFFFF', 'actorLineColor': '#64748B', 'signalColor': '#64748B', 'signalTextColor': '#1E3A5F', 'labelBoxBkgColor': '#F1F5F9', 'labelBoxBorderColor': '#94A3B8', 'labelTextColor': '#1E3A5F', 'loopTextColor': '#1E3A5F', 'activationBorderColor': '#3B82F6', 'activationBkgColor': '#DBEAFE', 'sequenceNumberColor': '#FFFFFF'}}}%%
 
 sequenceDiagram
     autonumber

@@ -1,0 +1,59 @@
+%%{init: {'theme': 'base', 'themeVariables': { 'background': '#FAFAFA', 'primaryColor': '#3B82F6', 'primaryTextColor': '#1E3A5F', 'primaryBorderColor': '#1D4ED8', 'secondaryColor': '#F1F5F9', 'secondaryTextColor': '#1E3A5F', 'secondaryBorderColor': '#94A3B8', 'tertiaryColor': '#FFFFFF', 'lineColor': '#64748B', 'fontFamily': 'Arial'}, 'flowchart': { 'curve': 'step' }}}%%
+graph TD
+  A[Frontend] --> B[API Gateway]
+
+  subgraph Core Domain Services
+    C1[Auth & Identity]
+    C2[User & Profile]
+    C3[Case Management]
+    C4[Case Workflow]
+    C5[Task & Assignment]
+  end
+
+  subgraph Document Services
+    D1[Document Intake]
+    D2[Document Metadata]
+    D3[Document Storage]
+    D4[OCR & Text Extraction]
+    D5[Document Classification]
+    D6[Entity Extraction]
+  end
+
+  subgraph Compliance & Tax Services
+    E1[Compliance Rules]
+    E2[Compliance Check]
+    E3[Tax Calculation]
+  end
+
+  subgraph Platform Services
+    F1[Notification]
+    F2[Audit & Activity]
+    F3[Search & Index]
+    F4[Reporting & Analytics]
+    F5[Integration Gateway]
+    F6[Config & Reference Data]
+  end
+
+  B --> C1
+  B --> C2
+  B --> C3
+  B --> C4
+  B --> C5
+
+  B --> D1
+  B --> D2
+  B --> D3
+  B --> D4
+  B --> D5
+  B --> D6
+
+  B --> E1
+  B --> E2
+  B --> E3
+
+  B --> F1
+  B --> F2
+  B --> F3
+  B --> F4
+  B --> F5
+  B --> F6

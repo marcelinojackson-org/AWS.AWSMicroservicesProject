@@ -1,0 +1,13 @@
+%%{init: {'theme': 'base', 'themeVariables': { 'background': '#FAFAFA', 'primaryColor': '#3B82F6', 'primaryTextColor': '#1E3A5F', 'primaryBorderColor': '#1D4ED8', 'secondaryColor': '#F1F5F9', 'secondaryTextColor': '#1E3A5F', 'secondaryBorderColor': '#94A3B8', 'tertiaryColor': '#FFFFFF', 'lineColor': '#64748B', 'fontFamily': 'Arial'}, 'flowchart': { 'curve': 'step' }}}%%
+graph TD
+  A[System] --> H[Frontend]
+  H --> I[API Gateway]
+  I --> C[Core Domain Services]
+  I --> D[Document Services]
+  I --> E[Compliance & Tax Services]
+  I --> F[Platform Services]
+
+  C --> CDB[(Aurora PostgreSQL)]
+  D --> DDB[(DynamoDB/S3)]
+  E --> EDB[(Aurora/DynamoDB)]
+  F --> FDB[(OpenSearch/SNS/DynamoDB)]

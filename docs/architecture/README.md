@@ -2,19 +2,26 @@
 
 This directory contains all architecture diagrams and Architecture Decision Records (ADRs).
 
+## Folder Structure
+
+- `mmd/` — Mermaid (.mmd) diagrams
+- `drawio/` — DrawIO (.drawio) diagrams
+- `adr/` — Architecture Decision Records
+
 ## Diagrams
 
-| Diagram           | File                          | Purpose                        |
-| ----------------- | ----------------------------- | ------------------------------ |
-| Business Context  | `Business-Context-Diagram.md` | System in business environment |
-| C4 System Context | `C4-System-Context.md`        | High-level system view         |
-| C4 Container      | `C4-Container-Diagram.md`     | Microservices and data stores  |
-| C4 Component      | `C4-Component-Diagram.md`     | Internal service structure     |
-| Sequence Diagrams | `Sequence-Diagrams.md`        | Runtime interactions           |
-| Activity Diagrams | `Activity-Diagrams.md`        | Process workflows              |
-| State Diagrams    | `State-Diagrams.md`           | State machines                 |
-| ER Diagrams       | `ER-Diagrams.md`              | Data model                     |
-| DFD Diagrams      | `DFD-Diagrams.md`             | Data flow                      |
+| Diagram                         | File                                             | Format   |
+|---------------------------------|--------------------------------------------------|----------|
+| System Context                  | `mmd/System-Context-Diagram.mmd`                 | Mermaid |
+| Container                       | `mmd/Container-Diagram.mmd`                      | Mermaid |
+| Component                       | `mmd/Component-Diagram.mmd`                      | Mermaid |
+| Code                            | `mmd/Code-Diagram.mmd`                           | Mermaid |
+| User Interaction Sequence       | `mmd/User-Interaction-Sequence-Diagram.mmd`      | Mermaid |
+| Internal Interactions Sequence  | `mmd/Internal-System-Interactions-Sequence-Diagram.mmd` | Mermaid |
+| Database Schema ER              | `mmd/Database-Schema-ER-Diagram.mmd`             | Mermaid |
+| Sample Sequence (Case Creation) | `mmd/Sample-Sequence-Diagram.md`                 | Mermaid |
+| System Context (DrawIO)         | `drawio/System-Context-Diagram.drawio`           | DrawIO  |
+| Code Diagram (DrawIO)           | `drawio/Code-Diagram.drawio`                     | DrawIO  |
 
 ## Architecture Decision Records
 
@@ -22,7 +29,7 @@ ADRs are stored in the `adr/` subdirectory. See [adr/README.md](adr/README.md) f
 
 ## Diagram Format
 
-All diagrams use **Mermaid** syntax, which can be rendered in:
+All Mermaid diagrams use **Mermaid** syntax, which can be rendered in:
 - GitHub markdown preview
 - VS Code with Mermaid extension
 - Any Mermaid-compatible viewer

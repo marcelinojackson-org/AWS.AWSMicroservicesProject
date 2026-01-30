@@ -11,13 +11,14 @@
 
 1. [Phase 0: Foundation & Project Setup](#phase-0-foundation--project-setup)
 2. [Phase 1: Architecture Documentation](#phase-1-architecture-documentation)
-3. [Phase 2: Backend Microservices](#phase-2-backend-microservices)
-4. [Phase 3: Frontend Application](#phase-3-frontend-application)
-5. [Phase 4: AWS Infrastructure](#phase-4-aws-infrastructure)
-6. [Phase 5: AI/ML Components](#phase-5-aiml-components)
-7. [Phase 6: DevSecOps Pipeline](#phase-6-devsecops-pipeline)
-8. [Phase 7: Integration & Testing](#phase-7-integration--testing)
-9. [Phase 8: Deployment Runbook](#phase-8-deployment-runbook)
+3. [Phase 2: Microservices Blueprint & Contracts](#phase-2-microservices-blueprint--contracts)
+4. [Phase 3: Backend Microservices](#phase-3-backend-microservices)
+5. [Phase 4: Frontend Application](#phase-4-frontend-application)
+6. [Phase 5: AWS Infrastructure](#phase-5-aws-infrastructure)
+7. [Phase 6: AI/ML Components](#phase-6-aiml-components)
+8. [Phase 7: DevSecOps Pipeline](#phase-7-devsecops-pipeline)
+9. [Phase 8: Integration & Testing](#phase-8-integration--testing)
+10. [Phase 9: Deployment Runbook](#phase-9-deployment-runbook)
 
 ---
 
@@ -171,24 +172,71 @@ DFD:
 ## ✅ Deliverables
 | Diagram | File | Format | Status |
 |---------|------|--------|--------|
-| Business Context | `docs/architecture/Business-Context-Diagram.md` | Mermaid | ⏳ |
-| C4 System Context | `docs/architecture/C4-System-Context.md` | Mermaid | ⏳ |
-| C4 Container | `docs/architecture/C4-Container-Diagram.md` | Mermaid | ⏳ |
-| C4 Component | `docs/architecture/C4-Component-Diagram.md` | Mermaid | ⏳ |
-| Sequence Diagrams | `docs/architecture/Sequence-Diagrams.md` | Mermaid | ⏳ |
-| Activity Diagrams | `docs/architecture/Activity-Diagrams.md` | Mermaid | ⏳ |
-| State Diagrams | `docs/architecture/State-Diagrams.md` | Mermaid | ⏳ |
-| ER Diagrams | `docs/architecture/ER-Diagrams.md` | Mermaid | ⏳ |
-| DFD Diagrams | `docs/architecture/DFD-Diagrams.md` | Mermaid | ⏳ |
+| Business Context | `docs/architecture/mmd/Business-Context-Diagram.mmd` | Mermaid | ⏳ |
+| C4 System Context | `docs/architecture/mmd/System-Context-Diagram.mmd` | Mermaid | ⏳ |
+| C4 Container | `docs/architecture/mmd/Container-Diagram.mmd` | Mermaid | ⏳ |
+| C4 Component | `docs/architecture/mmd/Component-Diagram.mmd` | Mermaid | ⏳ |
+| Sequence Diagrams | `docs/architecture/mmd/Sequence-Diagrams.mmd` | Mermaid | ⏳ |
+| Activity Diagrams | `docs/architecture/mmd/Activity-Diagrams.mmd` | Mermaid | ⏳ |
+| State Diagrams | `docs/architecture/mmd/State-Diagrams.mmd` | Mermaid | ⏳ |
+| ER Diagrams | `docs/architecture/mmd/Database-Schema-ER-Diagram.mmd` | Mermaid | ⏳ |
+| DFD Diagrams | `docs/architecture/mmd/DFD-Diagrams.mmd` | Mermaid | ⏳ |
 | ADRs | `docs/architecture/adr/` | Markdown | ⏳ |
 
 ---
 
-# Phase 2: Backend Microservices
-**Duration**: 4-5 hours | **Priority**: Critical
+# Phase 2: Microservices Blueprint & Contracts
+**Duration**: 3-4 hours | **Priority**: Critical
 
 ## 🎯 Objective
-Build three production-ready .NET Core 8 microservices following Clean Architecture, CQRS, and enterprise patterns with comprehensive unit tests.
+Define the full 20-service decomposition, ownership boundaries, data stores, API contracts, and event schema before implementation.
+
+## 📝 Preparation Steps
+1. Confirm bounded contexts and ownership
+2. Define data ownership per service (Aurora/DynamoDB/S3/OpenSearch)
+3. Design API Gateway routing and service naming
+4. Define event taxonomy (case-events, document-events, compliance-events, audit-events)
+5. Align security, observability, and compliance requirements
+
+## 📚 Documentation First
+- [ ] `docs/architecture/service-catalog.md` - 20 microservices, responsibilities, data store
+- [ ] `docs/architecture/service-decomposition.md`
+- [ ] `docs/api-specs/` - OpenAPI stubs for all services
+- [ ] `docs/events/event-catalog.md`
+- [ ] `docs/architecture/adr/ADR-007-service-boundaries.md`
+- [ ] `docs/architecture/adr/ADR-008-event-driven-communication.md`
+
+## ✅ Microservices Catalog (20)
+| # | Service | Responsibility (brief) | Primary Store |
+|---|---------|-------------------------|---------------|
+| 1 | Auth & Identity Service | Authentication, MFA, token issuance | Cognito |
+| 2 | User & Profile Service | User profiles, roles, preferences | Aurora PostgreSQL |
+| 3 | Case Management Service | Case lifecycle, status, notes | Aurora PostgreSQL |
+| 4 | Case Workflow Service | Orchestration, SLAs, approvals | Aurora PostgreSQL |
+| 5 | Task & Assignment Service | Work queues, assignments, due dates | Aurora PostgreSQL |
+| 6 | Document Intake Service | Upload, validation, presigned URLs | S3 + DynamoDB |
+| 7 | Document Metadata Service | Metadata, case linkage | DynamoDB |
+| 8 | Document Storage Service | Storage abstraction, retention | S3 |
+| 9 | OCR & Text Extraction Service | OCR pipeline | Textract + S3 |
+| 10 | Document Classification Service | Document type classification | SageMaker/Comprehend |
+| 11 | Entity Extraction Service | NER for key fields | Comprehend |
+| 12 | Compliance Rules Service | Rule definitions, versioning | DynamoDB |
+| 13 | Compliance Check Service | Execute checks, emit results | Aurora PostgreSQL |
+| 14 | Tax Calculation Service | Tax computations, rules | Aurora PostgreSQL |
+| 15 | Notification Service | Email/SMS/in-app notifications | SNS |
+| 16 | Audit & Activity Service | Immutable audit trail | DynamoDB |
+| 17 | Search & Index Service | Search across cases/docs | OpenSearch Serverless |
+| 18 | Reporting & Analytics Service | Aggregations, exports, KPIs | Aurora PostgreSQL |
+| 19 | Integration Gateway Service | External systems (USCIS/IRS) | API Gateway + Service |
+| 20 | Config & Reference Data Service | Lookup data, system config | DynamoDB |
+
+---
+
+# Phase 3: Backend Microservices
+**Duration**: 6-8 hours | **Priority**: Critical
+
+## 🎯 Objective
+Build the 20 production-ready .NET 8 microservices defined in Phase 2, following Clean Architecture, CQRS, and enterprise patterns with comprehensive unit tests.
 
 ## 📝 Preparation Steps
 1. Define domain models for each bounded context
@@ -196,19 +244,22 @@ Build three production-ready .NET Core 8 microservices following Clean Architect
 3. Plan database schemas
 4. Identify shared code to extract to common library
 5. Define messaging contracts (events)
+6. Implement in waves (core domain → document pipeline → compliance/tax → platform services)
 
 ## 📚 Documentation First
 Before writing service code:
-- [ ] `docs/api-specs/case-management-api.yaml` - OpenAPI 3.0
-- [ ] `docs/api-specs/document-processing-api.yaml` - OpenAPI 3.0
-- [ ] `docs/api-specs/compliance-tax-api.yaml` - OpenAPI 3.0
+- [ ] `docs/api-specs/` - OpenAPI 3.0 specs for all 20 services (stubs acceptable)
+- [ ] `docs/api-specs/case-management-api.yaml`
+- [ ] `docs/api-specs/document-intake-api.yaml`
+- [ ] `docs/api-specs/compliance-check-api.yaml`
 - [ ] `docs/architecture/adr/ADR-001-clean-architecture.md`
 - [ ] `docs/architecture/adr/ADR-002-cqrs-pattern.md`
 - [ ] `docs/architecture/adr/ADR-003-database-per-service.md`
 
 ## 🧠 Thinking & Rationale
+Below are anchor service designs for the highest-risk domains. All other services in the Phase 2 catalog follow the same patterns and conventions.
 
-### Service 1: Case Management API
+### Anchor Service: Case Management API
 ```
 Bounded Context: Immigration Case Lifecycle
 
@@ -239,7 +290,7 @@ Database: Aurora PostgreSQL
 └── Full-text search for case notes
 ```
 
-### Service 2: Document Processing API
+### Anchor Service: Document Processing API
 ```
 Bounded Context: Document Ingestion & AI Processing
 
@@ -274,7 +325,7 @@ AWS Integrations:
 └── Step Functions - Processing orchestration
 ```
 
-### Service 3: Compliance & Tax API
+### Anchor Service: Compliance & Tax API
 ```
 Bounded Context: Tax Calculations & Compliance Rules
 
@@ -335,9 +386,10 @@ ServiceName.Infrastructure/
 | Item | Path | Status |
 |------|------|--------|
 | AWSMicroservicesProject.sln | `/src/backend/AWSMicroservicesProject.sln` | ⏳ |
-| Case Management API | `/src/backend/services/CaseManagement.API/` | ⏳ |
-| Document Processing API | `/src/backend/services/DocumentProcessing.API/` | ⏳ |
-| Compliance Tax API | `/src/backend/services/ComplianceTax.API/` | ⏳ |
+| Core Domain Services (Auth, User, Case, Workflow, Task) | `/src/backend/services/` | ⏳ |
+| Document Services (Intake, Metadata, Storage, OCR, Classification, Extraction) | `/src/backend/services/` | ⏳ |
+| Compliance & Tax Services (Rules, Checks, Tax Calculation) | `/src/backend/services/` | ⏳ |
+| Platform Services (Notification, Audit, Search, Reporting, Integration, Config) | `/src/backend/services/` | ⏳ |
 | Shared Domain | `/src/backend/shared/AWSMicroservicesProject.Domain/` | ⏳ |
 | Shared Infrastructure | `/src/backend/shared/AWSMicroservicesProject.Infrastructure/` | ⏳ |
 | Unit Tests | `/tests/unit/` | ⏳ |
@@ -346,7 +398,7 @@ ServiceName.Infrastructure/
 
 ---
 
-# Phase 3: Frontend Application
+# Phase 4: Frontend Application
 **Duration**: 3-4 hours | **Priority**: High
 
 ## 🎯 Objective
@@ -444,7 +496,7 @@ State Management (NgRx):
 
 ---
 
-# Phase 4: AWS Infrastructure
+# Phase 5: AWS Infrastructure
 **Duration**: 3-4 hours | **Priority**: Critical
 
 ## 🎯 Objective
@@ -478,9 +530,10 @@ AWS Service Mapping:
 ├─────────────────────────────────────────────────────────────────┤
 │  COMPUTE                                                         │
 │  ├── ECS Fargate (Microservices)                                │
-│  │   ├── case-management-service                                │
-│  │   ├── document-processing-service                            │
-│  │   └── compliance-tax-service                                 │
+│  │   ├── Core domain: auth-identity, user-profile, case-management, case-workflow, task-assignment │
+│  │   ├── Document: document-intake, document-metadata, document-storage, ocr-text-extraction, document-classification, entity-extraction │
+│  │   ├── Compliance/Tax: compliance-rules, compliance-check, tax-calculation │
+│  │   └── Platform: notification, audit-activity, search-index, reporting-analytics, integration-gateway, config-reference │
 │  ├── Lambda Functions                                           │
 │  │   ├── document-processor (triggered by S3)                   │
 │  │   ├── notification-handler (triggered by SNS)                │
@@ -585,7 +638,7 @@ infrastructure/terraform/
 
 ---
 
-# Phase 5: AI/ML Components
+# Phase 6: AI/ML Components
 **Duration**: 2-3 hours | **Priority**: High
 
 ## 🎯 Objective
@@ -716,7 +769,7 @@ Document Processing Step Function:
 
 ---
 
-# Phase 6: DevSecOps Pipeline
+# Phase 7: DevSecOps Pipeline
 **Duration**: 2 hours | **Priority**: High
 
 ## 🎯 Objective
@@ -813,7 +866,7 @@ Security Scanning Tools:
 
 ---
 
-# Phase 7: Integration & Testing
+# Phase 8: Integration & Testing
 **Duration**: 2 hours | **Priority**: High
 
 ## 🎯 Objective
@@ -884,7 +937,7 @@ Performance Test Profiles:
 
 ---
 
-# Phase 8: Deployment Runbook
+# Phase 9: Deployment Runbook
 **Duration**: 1-2 hours | **Priority**: Critical
 
 ## 🎯 Objective
@@ -994,15 +1047,16 @@ Runbook Organization:
 |-------|----------|--------------|--------------|
 | Phase 0 | 30 min | Project structure, configs | None |
 | Phase 1 | 2-3 hrs | All architecture diagrams | Phase 0 |
-| Phase 2 | 4-5 hrs | 3 microservices + tests | Phase 1 |
-| Phase 3 | 3-4 hrs | Angular app + tests | Phase 1 |
-| Phase 4 | 3-4 hrs | Terraform modules | Phase 1 |
-| Phase 5 | 2-3 hrs | AI/ML Lambdas + Step Functions | Phase 2, 4 |
-| Phase 6 | 2 hrs | CI/CD pipelines | Phase 2, 3, 4 |
-| Phase 7 | 2 hrs | Integration + E2E tests | Phase 2, 3 |
-| Phase 8 | 1-2 hrs | Complete deployment runbook | All phases |
+| Phase 2 | 3-4 hrs | Microservices catalog + API contracts | Phase 1 |
+| Phase 3 | 6-8 hrs | 20 microservices + tests | Phase 2 |
+| Phase 4 | 3-4 hrs | Angular app + tests | Phase 2 |
+| Phase 5 | 3-4 hrs | Terraform modules | Phase 2 |
+| Phase 6 | 2-3 hrs | AI/ML Lambdas + Step Functions | Phase 3, 5 |
+| Phase 7 | 2 hrs | CI/CD pipelines | Phase 3, 4, 5 |
+| Phase 8 | 2 hrs | Integration + E2E tests | Phase 3, 4 |
+| Phase 9 | 1-2 hrs | Complete deployment runbook | All phases |
 
-**Total Estimated Time**: 20-26 hours
+**Total Estimated Time**: 23-30 hours
 
 ---
 

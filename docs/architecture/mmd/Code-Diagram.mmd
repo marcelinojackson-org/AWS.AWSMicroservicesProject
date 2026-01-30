@@ -1,0 +1,19 @@
+%%{init: {'theme': 'base', 'themeVariables': { 'background': '#FAFAFA', 'primaryColor': '#3B82F6', 'primaryTextColor': '#1E3A5F', 'primaryBorderColor': '#1D4ED8', 'secondaryColor': '#F1F5F9', 'secondaryTextColor': '#1E3A5F', 'secondaryBorderColor': '#94A3B8', 'tertiaryColor': '#FFFFFF', 'lineColor': '#64748B', 'fontFamily': 'Arial'}, 'flowchart': { 'curve': 'step' }}}%%
+flowchart LR
+  subgraph SVC[Service: Case Management]
+    API["API Layer<br/>Controllers / Middleware"]:::system
+    APP["Application Layer<br/>Commands / Queries / Handlers"]:::secondary
+    DOMAIN["Domain Layer<br/>Entities / Value Objects / Events"]:::secondary
+    INFRA["Infrastructure Layer<br/>Persistence / Messaging / External"]:::secondary
+  end
+
+  API --> APP --> DOMAIN
+  APP --> INFRA
+
+  INFRA --> DB[(Aurora PostgreSQL)]:::external
+  INFRA --> BUS[(SNS / SQS)]:::external
+  INFRA --> CACHE[(ElastiCache)]:::external
+
+  classDef system fill:#3B82F6,stroke:#1D4ED8,stroke-width:2px,color:#FFFFFF;
+  classDef secondary fill:#F1F5F9,stroke:#94A3B8,stroke-width:2px,color:#1E3A5F;
+  classDef external fill:#FFFFFF,stroke:#64748B,stroke-width:2px,color:#1E3A5F;
